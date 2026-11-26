@@ -170,6 +170,7 @@ panel[type="arrow"] {
   
   --panel-border-color: var(--border) !important;
   --panel-separator-color: var(--separator) !important;
+  --tab-border-color-accent: linear-gradient(90deg, var(--separator) 0 0) !important;
   
   --panel-banner-item-background-color: var(--bg-darker) !important;
   --panel-banner-item-hover-bgcolor: var(--bg-dark-hover) !important;
@@ -184,11 +185,17 @@ panel[type="arrow"] {
   --button-text-color-primary-hover: var(--text-bright);
   
   --button-bgcolor: var(--bg-hover);
+  --button-background-color: var(--bg-hover);
   --button-hover-bgcolor: var(--bg-dark-hover);
   --button-active-bgcolor: var(--border);
-  --button-background-color-hover: var(--bg-hover);
-  --button-background-color-ghost-hover: var(--bg-hover);
-  --button-background-color-menu-hover: var(--bg-hover);
+  --button-background-color-hover: var(--bg-dark-hover);
+  --button-background-color-ghost-hover: var(--bg-dark-hover);
+  --button-background-color-menu-hover: var(--bg-dark-hover);
+  
+  --button-border: 1px solid var(--button-background-color);
+  
+  --button-border-color: var(--button-background-color);
+  --button-border-color-hover: var(--button-background-color-hover);
   
   --arrowpanel-border-radius: 0 !important;
   --arrowpanel-menuitem-border-radius: 0 !important;
@@ -200,6 +207,27 @@ panel[type="arrow"] {
   --input-text-background-color: var(--bg-dim);
   --input-color: var(--text);
   --input-border-color: var(--bg-hover);
+  
+  menulist, button[label="cancel" i] {
+    background-color: var(--button-bgcolor) !important;
+    border-color: var(--button-bgcolor) !important;
+    
+    &:is(:hover, :focus-visible) {
+      background-color: var(--button-hover-bgcolor) !important;
+      border-color: var(--button-hover-bgcolor) !important;
+    }
+  }
+  
+  button[slot="primary"] {
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--text-bright) !important;
+    
+    &:is(:hover, :focus-visible) {
+      background-color: var(--accent-dark) !important;
+      border-color: var(--accent-dark) !important;
+    }
+  }
   
 }
 
@@ -235,7 +263,7 @@ input:where(:not([type="radio" i], [type="checkbox" i], [type="range" i], .urlba
 *		       ----- Context Menus ----- 
 */
 
-:is(#autohide-context, #backForwardMenu, #contentAreaContextMenu, #downloadsContextMenu, #maintenanceButtonPopup, .new-tab-popup, #new-tab-button-popup, #organizeButtonPopup, #pageActionContextMenu, #placesContext, #saved-tab-group-context-menu, #sidebar-history-menu, #sidebar-synced-tabs-context-menu, #sidebarMenu-popup, #split-view-menu, #SyncedTabsSidebarContext, #tabContextMenu, #textbox-contextmenu, #toolbar-context-menu, #unified-extensions-context-menu, #viewMenuPopup), 
+:is(#autohide-context, #backForwardMenu, #contentAreaContextMenu, #downloadsContextMenu, #maintenanceButtonPopup, .new-tab-popup, #new-tab-button-popup, #organizeButtonPopup, #pageActionContextMenu, #placesContext, #saved-tab-group-context-menu, #sidebar-history-menu, #sidebar-synced-tabs-context-menu, #sidebarMenu-popup, #split-view-menu, #SyncedTabsSidebarContext, #tabContextMenu, #textbox-contextmenu, #toolbar-context-menu, #userContext-indicator-menu, #unified-extensions-context-menu, #viewMenuPopup), 
 :is([data-l10n-id="places-cmd-restore"], [data-l10n-id="page-info-page"], [data-l10n-id="places-library"], [data-l10n-id="places-open-in-container-tab"], [data-l10n-id^="places-view-"], #contentAreaContextMenu, #customization-container, #markup-context-menu, #main-menubar, .sidebar-panel, #SyncedTabsSidebarContext, #tabContextMenu, #textbox-contextmenu, #toolbar-context-menu, #urlbar) menupopup, 
 menupopup[menu-api]
 {
@@ -485,7 +513,12 @@ menu, menuitem {
 #appMenu-zoom-controls::before { background-image: url("chrome://browser/skin/fullscreen.svg") }
 
 /* Use account-button icon for signed in sync item */
-#appMenu-fxa-status2[fxastatus] > toolbarbutton::before { background-image: var(--avatar-image-url) }
+#appMenu-fxa-status2[fxastatus] > toolbarbutton::before { 
+  background-image: var(--avatar-image-url);
+  background-position: center;
+  background-size: cover;
+  border-radius: 0.3rem;
+}
 
 /* Add somewhat hacky separator to zoom controls so it looks consistent */
 #appMenu-mainView > .panel-subview-body::after {
@@ -497,6 +530,11 @@ menu, menuitem {
 
 #appMenu-translate-button ~ * {
   order: 2;
+}
+
+/* "Restart to update" notification */
+#appMenu-update-banner[notificationid="update-restart"] {
+  border-radius: 0.3rem !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -524,10 +562,19 @@ menu, menuitem {
   color: transparent !important;
 }
 
+#editBookmarkPanel button, 
 #bookmarkproperties button {
   --button-background-color: var(--bg-hover);
   --button-background-color-hover: var(--bg-dark-hover);
   --button-background-color-active: var(--border);
+  
+  &.footer-button {
+    border-color: var(--button-border-color) !important;
+  }
+}
+
+#editBMPanel_newFolderButton {
+  border-color: var(--button-background-color) !important;
 }
 
 /* -- Inputs -- */
@@ -542,6 +589,7 @@ menu, menuitem {
   
   --background-color-box: var(--input-bgcolor) !important;
   --border-color: var(--input-border-color) !important;
+  background-color: var(--background-color-box) !important;
   
   &:hover {
     --input-border-color: var(--accent) !important;
@@ -560,6 +608,8 @@ menu, menuitem {
 #editBMPanel_folderMenuList {
   --button-background-color: var(--bg-darker);
   --button-background-color-hover: var(--bg-darkest);
+  --select-border-color: var(--button-background-color) !important;
+  --select-border-color-hover: var(--button-background-color-hover) !important;
   
   &[open="true"] {
     background-color: var(--bg-darkest) !important;
@@ -586,6 +636,11 @@ menu, menuitem {
 }
 
 /* -- Location & Tags Expanded Panels -- */
+#editBMPanel_folderTree, 
+#editBMPanel_tagsSelector {
+  border-radius: 0 !important;  
+}
+
 #editBMPanel_folderTreeRow tree,
 #editBMPanel_tagsSelectorRow richlistbox {
   appearance: none !important;
@@ -609,7 +664,7 @@ menu, menuitem {
 }
 
 #editBMPanel_folderTreeRow treechildren::-moz-tree-row(selected, focus),
-#editBMPanel_tagsSelectorRow richlistitem[selected="true"] {
+#editBMPanel_tagsSelectorRow richlistitem[selected] {
   background-color: var(--accent) !important;
   border-color: var(--accent-dark) !important;
   color: currentColor !important;

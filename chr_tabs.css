@@ -13,7 +13,7 @@
   overflow: hidden;
 }
 
-.tabbrowser-tab:not([pinned], :hover) .tab-label-container {
+.tabbrowser-tab:not([pinned]) .tab-label-container {
   margin-inline-end: 6px !important;
 } /* Note 1 */
 
@@ -100,6 +100,10 @@ tab-split-view-wrapper > .tabbrowser-tab:nth-child(2) {
     background-image: linear-gradient(transparent 14%, currentColor 14%, currentColor 92%, transparent 92%);
     opacity: 0.4;
   }
+  
+  > .tab-stack {
+    border: unset !important;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -131,6 +135,93 @@ tab-split-view-wrapper > .tabbrowser-tab:nth-child(2) {
     outline: 4px solid var(--tab-background-color-hover);
   }
 }
+
+/* Restore sharp label style */
+:root {
+  --tab-group-purple: light-dark(oklch(48% 0.2 315), oklch(83% 0.14 315)) !important;
+  --tab-group-purple-invert: light-dark(oklch(97% 0.05 315), oklch(48% 0.2 315)) !important;
+  --tab-group-purple-pale: oklch(97% 0.05 315) !important;
+
+  --tab-group-cyan: light-dark(oklch(48% 0.2 205), oklch(83% 0.11 205)) !important;
+  --tab-group-cyan-invert: light-dark(oklch(97% 0.05 205), oklch(48% 0.2 205)) !important;
+  --tab-group-cyan-pale: oklch(97% 0.05 205) !important;
+
+  --tab-group-orange: light-dark(oklch(48% 0.2 50), oklch(86% 0.14 50)) !important;
+  --tab-group-orange-invert: light-dark(oklch(97% 0.05 50), oklch(48% 0.2 50)) !important;
+  --tab-group-orange-pale: oklch(97% 0.05 50) !important;
+
+  --tab-group-yellow: light-dark(oklch(51% 0.23 90), oklch(86% 0.14 90)) !important;
+  --tab-group-yellow-invert: light-dark(oklch(97% 0.05 90), oklch(51% 0.23 90)) !important;
+  --tab-group-yellow-pale: oklch(97% 0.05 90) !important;
+
+  --tab-group-pink: light-dark(oklch(48% 0.2 360), oklch(83% 0.14 360)) !important;
+  --tab-group-pink-invert: light-dark(oklch(97% 0.05 360), oklch(48% 0.2 360)) !important;
+  --tab-group-pink-pale: oklch(97% 0.05 360) !important;
+
+  --tab-group-green: light-dark(oklch(48% 0.2 145), oklch(83% 0.14 145)) !important;
+  --tab-group-green-invert: light-dark(oklch(97% 0.05 145), oklch(48% 0.2 145)) !important;
+  --tab-group-green-pale: oklch(97% 0.05 145) !important;
+
+  --tab-group-red: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+  --tab-group-red-invert: light-dark(oklch(97% 0.05 15), oklch(48% 0.2 15)) !important;
+  --tab-group-red-pale: oklch(97% 0.05 15) !important;
+
+  --tab-group-gray: light-dark(#5e6a77, #99a6b4) !important;
+  --tab-group-gray-invert: light-dark(#f2f9ff, #5e6a77) !important;
+  --tab-group-gray-pale: #f2f9ff !important;
+
+  --tab-group-blue: light-dark(oklch(48% 0.2 260), oklch(83% 0.17 260)) !important;
+  --tab-group-blue-invert: light-dark(oklch(97% 0.05 260), oklch(48% 0.2 260)) !important;
+  --tab-group-blue-pale: oklch(97% 0.05 260) !important;
+}
+
+
+.tab-group-label {
+  --tab-group-label-padding: 4px !important;
+  --tab-min-height: 36px !important;
+  --tab-group-label-height: max(1.5em, var(--tab-min-height) - 14px) !important;
+  
+  -moz-window-dragging: no-drag !important;
+  min-height: var(--tab-group-label-height) !important;
+  min-width: var(--tab-group-label-height) !important;
+  max-width: 10em !important;
+  align-content: center;
+  text-align: center !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: calc(var(--tab-group-label-height) - var(--tab-group-line-thickness)) !important;
+  text-shadow: none !important;
+  margin: auto 0 !important;
+  padding-inline: var(--tab-group-label-padding) !important;
+  background-color: var(--tab-group-color) !important;
+  border-radius: calc(var(--tab-border-radius) - 2px) !important;
+  color: light-dark(var(--tab-group-color-pale), var(--tab-group-label-text-dark)) !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  transition: box-shadow var(--tab-group-label-animation-duration) !important;
+  
+  tab-group[collapsed] > .tab-group-label-container & {
+    background-color: var(--tab-group-color-invert) !important;
+    color: light-dark(var(--tab-group-color), var(--tab-group-color-pale)) !important;
+    outline: 1px solid light-dark(var(--tab-group-color), var(--tab-group-color-pale)) !important;
+    outline-offset: -1px !important;
+  }
+}
+
+/* Tab group icon in context menus */
+.tab-group-icon.tab-group-icon {
+  list-style-image: unset !important;
+  
+  .menu-icon {
+    width: 16px;
+    height: auto;
+    aspect-ratio: 1;
+    background: var(--tab-group-background-color);
+    border-radius: 0.2rem;
+    display: block !important;
+  }
+}
+
 
 /* ------------------------------------------------------------------ */
 
@@ -215,7 +306,6 @@ tab-split-view-wrapper:is(:hover, [hasactivetab]) {
   animation: --tabline-hover-animation 175ms cubic-bezier(0, 0.55, 0.45, 1);
 }
 
-tab-split-view-wrapper > .tabbrowser-tab > .tab-stack > .tab-background::before, 
 .tabbrowser-tab:is([pinned], [selected]) > .tab-stack > .tab-background::before {
   animation: none;
 }
@@ -252,6 +342,10 @@ tab-split-view-wrapper > .tabbrowser-tab > .tab-stack > .tab-background::before,
 
 .tab-background:not([selected]) .tab-context-line {
   opacity: 0.5;
+}
+
+.tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line {
+	background: var(--identity-icon-color) !important;
 }
 
 /* Group */
@@ -311,12 +405,16 @@ tab-group[collapsed] {
   }
   
   &:hover .tabbrowser-tab:not(:hover) {
-    background-color: var(--tab-hover-background-color) !important;
+    background-color: alpha(from black / 0.45) !important;
   }
 }
 
 tab-group:not([collapsed]) > .tabbrowser-tab:last-of-type > .tab-stack > .tab-background > .tab-group-line {
 	inset-inline-end: -1px !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tabbrowser-tab > .tab-stack {
+  padding-inline: 0 !important;
 }
 
 /* ------------------------------------------------------------------ */
