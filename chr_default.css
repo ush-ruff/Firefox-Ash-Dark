@@ -300,6 +300,54 @@ button[role="menuitem"][part="button"] {
 /* ------------------------------------------------------------------ */
 
 /*
+*    ╔═╗╔═╗╔╗╔╔╦╗╔═╗╦╔╗╔╔═╗╦═╗╔═╗
+*    ║  ║ ║║║║ ║ ╠═╣║║║║║╣ ╠╦╝╚═╗
+*    ╚═╝╚═╝╝╚╝ ╩ ╩ ╩╩╝╚╝╚═╝╩╚═╚═╝
+*/
+/* Restore container colors */
+.identity-color-blue {
+  --identity-color: #37adff !important;
+}
+
+.identity-color-cyan {
+  --identity-color: #00c79a !important;
+}
+
+.identity-color-green {
+  --identity-color: #51cd00 !important;
+}
+
+.identity-color-yellow {
+  --identity-color: #ffcb00 !important;
+}
+
+.identity-color-orange {
+  --identity-color: #ff9f00 !important;
+}
+
+.identity-color-red {
+  --identity-color: #ff613d !important;
+}
+
+.identity-color-pink {
+  --identity-color: #ff4bda !important;
+}
+
+.identity-color-purple {
+  --identity-color: #af51f5 !important;
+}
+
+.identity-color-violet {
+  --identity-color: #764edd !important;
+}
+
+.identity-color-gray {
+  --identity-color:  currentColor !important;
+}
+
+/* ------------------------------------------------------------------ */
+
+/*
 *    ╔═╗╦╔╦╗╦ ╦╦ ╦╔╗   ╦╔═╗╔═╗╔╗╔
 *    ║ ╦║ ║ ╠═╣║ ║╠╩╗  ║║  ║ ║║║║
 *    ╚═╝╩ ╩ ╩ ╩╚═╝╚═╝  ╩╚═╝╚═╝╝╚╝
