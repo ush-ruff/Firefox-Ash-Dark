@@ -334,6 +334,7 @@ tab-split-view-wrapper:is(:hover, [hasactivetab]) {
 /* Container type */
 .tab-context-line {
   order: 2;
+  position: static !important;
   height: 4px !important;
   margin-block: 0px !important;
   margin-inline: 10px !important;
